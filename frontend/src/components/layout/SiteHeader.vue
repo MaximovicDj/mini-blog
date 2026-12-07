@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import BrandLogo from './BrandLogo.vue'
+import { RouterLink } from 'vue-router'
 import { headerLinks } from '@/data/home'
+
 
 </script>
 
@@ -9,19 +11,26 @@ import { headerLinks } from '@/data/home'
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
       <BrandLogo class="text-2xl" />
       <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-6 text-sm font-semibold">
-        <a
+        <RouterLink
           v-for="link in headerLinks"
           :key="link.label"
-          :href="link.href"
-          :aria-current="link.active ? 'page' : undefined"
-          :class="link.active ? 'text-blue-600' : 'hover:text-blue-600'"
+          v-slot="{ href, navigate }"
+          :to="link.href"
+          custom
         >
-          {{ link.label }}
-        </a>
+          <a
+            :href="href"
+            :aria-current="link.active ? 'page' : undefined"
+            :class="link.active ? 'text-blue-600' : 'hover:text-blue-600'"
+            @click="navigate"
+          >
+            {{ link.label }}
+          </a>
+        </RouterLink>
       </nav>
       <nav aria-label="Account navigation" class="flex items-center gap-4 text-sm font-semibold">
-        <a href="#login" class="text-blue-600 hover:text-blue-700">Login</a>
-        <a href="#register" class="rounded-full bg-blue-600 px-5 py-2 text-white hover:bg-blue-700">Register</a>
+        <RouterLink :to="{ name: 'login' }" class="text-blue-600 hover:text-blue-700">Login</RouterLink>
+        <RouterLink :to="{ name: 'register' }" class="rounded-full bg-blue-600 px-5 py-2 text-white hover:bg-blue-700">Register</RouterLink>
       </nav>
     </div>
   </header>
