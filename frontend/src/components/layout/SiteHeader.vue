@@ -2,8 +2,10 @@
 import BrandLogo from './BrandLogo.vue'
 import { RouterLink } from 'vue-router'
 import { headerLinks } from '@/data/home'
+import { storeToRefs } from 'pinia'
+import { useAuthStore } from '@/stores/auth'
 
-
+const { user } = storeToRefs(useAuthStore())
 </script>
 
 <template>
@@ -29,8 +31,11 @@ import { headerLinks } from '@/data/home'
         </RouterLink>
       </nav>
       <nav aria-label="Account navigation" class="flex items-center gap-4 text-sm font-semibold">
-        <RouterLink :to="{ name: 'login' }" class="text-blue-600 hover:text-blue-700">Login</RouterLink>
-        <RouterLink :to="{ name: 'register' }" class="rounded-full bg-blue-600 px-5 py-2 text-white hover:bg-blue-700">Register</RouterLink>
+        <RouterLink v-if="user" :to="{ name: 'dashboard' }" class="rounded-full bg-blue-600 px-5 py-2 text-white hover:bg-blue-700">Dashboard</RouterLink>
+        <template v-else>
+          <RouterLink :to="{ name: 'login' }" class="text-blue-600 hover:text-blue-700">Login</RouterLink>
+          <RouterLink :to="{ name: 'register' }" class="rounded-full bg-blue-600 px-5 py-2 text-white hover:bg-blue-700">Register</RouterLink>
+        </template>
       </nav>
     </div>
   </header>
