@@ -1,6 +1,10 @@
+<script setup lang="ts">
+import { RouterLink } from 'vue-router'
+</script>
+
 <template>
-  <a href="/" class="inline-flex items-center gap-2 font-extrabold" aria-label="MyBlog home">
+  <RouterLink :to="{ name: 'home' }" class="inline-flex items-center gap-2 font-extrabold" aria-label="MyBlog home">
     <span class="text-blue-600" aria-hidden="true">✒</span>
     MyBlog
-  </a>
+  </RouterLink>
 </template>
