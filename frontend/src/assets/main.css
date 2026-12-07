@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+/* Keep the supplied design's Tailwind v2 palette when building with v4. */
+@theme {
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-900: #111827;
+  --color-blue-50: #eff6ff;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-green-600: #059669;
+  --color-green-700: #047857;
+  --color-pink-500: #ec4899;
+  --color-purple-600: #7c3aed;
+  --color-yellow-600: #d97706;
+}
+
+@layer base {
+  body { @apply bg-gray-50 text-gray-900 antialiased; }
+  button:not(:disabled) { cursor: pointer; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    @apply outline-2 outline-offset-4 outline-blue-600;
+  }
+}

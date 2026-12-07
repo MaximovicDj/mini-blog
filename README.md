@@ -39,7 +39,7 @@ npm.cmd run dev
 | phpMyAdmin | http://localhost:8080 |
 | Mailpit | http://localhost:8025 |
 
-Početna Vue stranica automatski proverava Laravel API i stvarnu MySQL vezu. Dugme omogućava ponovnu proveru. Vite prosleđuje `/api` zahteve na `127.0.0.1:8000`, tako da frontend koristi relativne URL-ove.
+Početna Vue stranica prikazuje MyBlog dizajn sa lokalnim demo podacima. Polje pretrage je neaktivno, a kategorije su statična lista bez filtriranja klikom. Pretragu i filtriranje ćemo raditi preko backenda. Povezivanje sadržaja sa API-jem dolazi kasnije. API/MySQL vezu proverava `scripts/verify.ps1` ili direktan zahtev na `/api/health`. Vite prosleđuje `/api` zahteve na `127.0.0.1:8000`.
 
 ## Konfiguracija
 
@@ -108,7 +108,7 @@ npm.cmd run build
 
 Health endpoint vraća HTTP 200 sa `{"status":"ok","database":"connected"}`. Ako upit bazi ne uspe, vraća HTTP 503 sa `{"status":"error","database":"unavailable"}`. Feature testovi proveravaju oba odgovora i da interni detalji greške ne izlaze u JSON.
 
-Za proveru stvarnog prekida veze zaustavi samo MySQL i ponovi zahtev ili klikni „Proveri ponovo“ u Vue-u:
+Za proveru stvarnog prekida veze zaustavi samo MySQL i ponovi zahtev:
 
 ```powershell
 docker compose stop mysql
