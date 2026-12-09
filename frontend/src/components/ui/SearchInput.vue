@@ -1,6 +1,10 @@
+<script setup lang="ts">
+import FormLabel from './FormLabel.vue'
+</script>
+
 <template>
   <div class="w-full">
-    <label for="article-search" class="sr-only">Search articles</label>
+    <FormLabel for="article-search" variant="hidden">Search articles</FormLabel>
     <input
       id="article-search"
       type="search"
