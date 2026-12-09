@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BrandLogo from './BrandLogo.vue'
+import BrandLogo from '../BrandLogo.vue'
 import { RouterLink } from 'vue-router'
 import { headerLinks } from '@/data/home'
 import { storeToRefs } from 'pinia'

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, useTemplateRef } from 'vue'
 import type { FieldError } from '@/types/forms'
+import FormLabel from './FormLabel.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -40,10 +41,9 @@ defineExpose({ focus: () => input.value?.focus() })
 
 <template>
   <div>
-    <label :for="fieldId" class="mb-2 block text-sm font-semibold text-gray-700">
+    <FormLabel :for="fieldId" :required="required">
       {{ label }}
-      <span v-if="required" aria-hidden="true" class="ml-1 text-red-500">*</span>
-    </label>
+    </FormLabel>
     <div class="relative">
       <input
         v-bind="$attrs"

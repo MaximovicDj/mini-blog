@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BrandLogo from './BrandLogo.vue'
+import BrandLogo from '../BrandLogo.vue'
 import { footerLinks } from '@/data/home'
 </script>
 
