@@ -7,6 +7,8 @@ import { pinia } from '@/stores'
 import { useAuthStore } from '@/stores/auth'
 import BackofficeLayout from '@/components/layout/backend/BackofficeLayout.vue'
 import DashboardPage from '@/pages/DashboardPage.vue'
+import CategoryIndex from '@/pages/Category/Index.vue'
+import CategoryCreate from '@/pages/Category/Create.vue'
 import ForgotPasswordPage from '@/pages/Auth/views/ForgotPasswordPage.vue'
 import ResetPasswordPage from '@/pages/Auth/views/ResetPasswordPage.vue'
 import VerifyEmailPage from '@/pages/Auth/views/VerifyEmailPage.vue'
@@ -86,6 +88,18 @@ const router = createRouter({
           name: 'dashboard',
           component: DashboardPage,
           meta: { title: 'Dashboard | MyBlog' },
+        },
+        {
+          path: 'categories',
+          name: 'categories.index',
+          component: CategoryIndex,
+          meta: { title: 'Categories | MyBlog' },
+        },
+        {
+          path: 'categories/create',
+          name: 'categories.create',
+          component: CategoryCreate,
+          meta: { title: 'Create category | MyBlog' },
         },
       ],
     },

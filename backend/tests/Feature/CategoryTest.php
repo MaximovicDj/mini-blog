@@ -37,7 +37,7 @@ class CategoryTest extends TestCase
         $this->json($method, '/api/backoffice/categories'.$path)->assertForbidden();
     }
 
-    public function test_lists_all_categories_from_newest_to_oldest(): void
+    public function test_lists_categories_from_newest_to_oldest_in_pages_of_ten(): void
     {
         $this->actingAs(User::factory()->create(), 'web');
         $this->freezeTime();
@@ -48,10 +48,28 @@ class CategoryTest extends TestCase
 
         $this->getJson('/api/backoffice/categories')
             ->assertOk()
-            ->assertJsonCount(23, 'data')
+            ->assertJsonCount(10, 'data')
             ->assertJsonPath('data.0.id', $newest->id)
             ->assertJsonPath('data.1.id', $newer->id)
-            ->assertJsonPath('data.22.id', $oldest->id);
+            ->assertJsonPath('meta.current_page', 1)
+            ->assertJsonPath('meta.per_page', 10)
+            ->assertJsonPath('meta.last_page', 3)
+            ->assertJsonPath('meta.total', 23);
+
+        $this->getJson('/api/backoffice/categories?page=2')
+            ->assertOk()
+            ->assertJsonCount(10, 'data')
+            ->assertJsonPath('meta.current_page', 2)
+            ->assertJsonPath('meta.from', 11)
+            ->assertJsonPath('meta.to', 20);
+
+        $this->getJson('/api/backoffice/categories?page=3')
+            ->assertOk()
+            ->assertJsonCount(3, 'data')
+            ->assertJsonPath('meta.current_page', 3)
+            ->assertJsonPath('data.2.created_at', '2 days ago')
+            ->assertJsonPath('data.2.id', $oldest->id)
+            ->assertJsonPath('links.next', null);
     }
 
     #[TestWith(['?search=Laravel', ['Laravel Tips', 'Laravel News']])]
@@ -181,7 +199,11 @@ class CategoryTest extends TestCase
     {
         $this->actingAs(User::factory()->create(), 'web');
         $this->travelTo(now()->startOfSecond());
-        $category = Category::factory()->inactive()->create(['name' => 'Travel', 'description' => null]);
+        $category = Category::factory()->inactive()->create([
+            'name' => 'Travel',
+            'description' => null,
+            'created_at' => now()->subHour(),
+        ]);
 
         $this->getJson('/api/backoffice/categories/'.$category->id)
             ->assertOk()
@@ -191,7 +213,7 @@ class CategoryTest extends TestCase
                 'slug' => 'travel',
                 'description' => null,
                 'is_active' => false,
-                'created_at' => now()->toISOString(),
+                'created_at' => '1 hour ago',
                 'updated_at' => now()->toISOString(),
             ]]);
     }

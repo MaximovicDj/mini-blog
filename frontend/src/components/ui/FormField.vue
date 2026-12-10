@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SvgIcon from '@/components/ui/SvgIcon.vue'
 import { computed, ref, useId, useTemplateRef } from 'vue'
 import type { FieldError } from '@/types/forms'
 import FormLabel from './FormLabel.vue'
@@ -75,13 +76,7 @@ defineExpose({ focus: () => input.value?.focus() })
         class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-lg text-gray-500 enabled:hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
         @click="passwordVisible = !passwordVisible"
       >
-        <svg v-if="passwordVisible" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-5 w-5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.8 5.2A11 11 0 0 1 12 5c5.5 0 9 7 9 7a16 16 0 0 1-3.2 4.1M6.2 6.2A18 18 0 0 0 3 12s3.5 7 9 7a10 10 0 0 0 4.2-.9" />
-        </svg>
-        <svg v-else aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-5 w-5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7Z" />
-          <circle cx="12" cy="12" r="3" />
-        </svg>
+        <SvgIcon :icon="passwordVisible ? 'eye-off' : 'eye'" class="h-5 w-5" />
       </button>
     </div>
     <p v-if="hint" :id="`${fieldId}-hint`" class="mt-2 text-xs text-gray-500">{{ hint }}</p>

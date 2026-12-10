@@ -20,7 +20,7 @@ class CategoryResource extends JsonResource
             'slug' => $this->slug,
             'description' => $this->description,
             'is_active' => $this->is_active,
-            'created_at' => $this->created_at?->toISOString(),
+            'created_at' => $this->created_at?->diffForHumans(),
             'updated_at' => $this->updated_at?->toISOString(),
         ];
     }

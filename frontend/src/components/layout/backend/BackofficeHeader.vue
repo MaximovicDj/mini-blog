@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SvgIcon from '@/components/ui/SvgIcon.vue'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import BrandLogo from '../BrandLogo.vue'
@@ -49,15 +50,11 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeDropdown)
       <details ref="accountDropdown" class="group relative" @keydown.esc.prevent="closeWithKeyboard">
         <summary class="flex cursor-pointer list-none items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 [&::-webkit-details-marker]:hidden">
           <span class="max-w-36 truncate sm:max-w-64">{{ user?.name }}</span>
-          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" class="h-4 w-4 shrink-0 text-gray-500 transition-transform group-open:rotate-180">
-            <path stroke-linecap="round" stroke-linejoin="round" d="m5 7.5 5 5 5-5" />
-          </svg>
+          <SvgIcon icon="chevron-down" class="h-4 w-4 shrink-0 text-gray-500 transition-transform group-open:rotate-180" />
         </summary>
         <div class="absolute right-0 mt-3 w-52 rounded-xl border border-gray-200 bg-white p-2 shadow-sm">
           <button type="button" :disabled="isLoggingOut" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-blue-50 hover:text-blue-600 disabled:cursor-wait disabled:opacity-60" @click="signOut">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-4 w-4">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H5v14h4m6-12 5 5-5 5m-6-5h11" />
-            </svg>
+            <SvgIcon icon="logout" class="h-4 w-4" />
             {{ isLoggingOut ? 'Logging out…' : 'Logout' }}
           </button>
           <p v-if="logoutError" role="alert" class="px-3 py-2 text-sm text-red-600">{{ logoutError }}</p>
